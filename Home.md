@@ -2,3 +2,6 @@ This wiki is for discussion of exercises in [*An Outsider's Guide to Statically 
 
 Functions
 * [[Applying functions]]
+* [[Defining functions]]
+* [[Partial application]]
+* [[Point-free style]]
