@@ -2,3 +2,4 @@ This wiki is for discussion of exercises in [*An Outsider's Guide to Statically 
 
 * Chapter 1: [[Functions]]
 * Chapter 3: [[Type annotations]]
+* Chapter 5: [[Maybe]]
