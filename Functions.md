@@ -2,6 +2,5 @@
 * [[Defining functions]]
 * [[Partial application]]
 * [[Flip]]
-* [[Point free style]]
 * [[Function composition]]
 * [[Anonymous functions and let]]
