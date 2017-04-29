@@ -19,3 +19,10 @@ I'd call it `reverseAppend`.
 **Problem 4**
 
 Um...? `appendOneAndTwoToEnd`?
+
+**Problem 5**
+
+```elm
+> (flip (list3 1) 2 3)
+[1,3,2] : List number
+```
