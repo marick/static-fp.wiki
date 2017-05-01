@@ -54,3 +54,20 @@ Here, the partially-applied function is correctly composed with `negate`. So the
 [1, 5, 12] |> List.map (flip (/) 4) |> List.map negate
 [-0.25,-1.25,-3] : List Float
 ```
+
+**Problem 3**
+
+```elm
+> List.map (negate << (flip (/) 4)) [1, 5, 12]
+[-0.25,-1.25,-3] : List Float
+> List.map negate <| List.map (flip (/) 4) <| [1, 5, 12]
+[-0.25,-1.25,-3] : List Float
+```
+
+**Problem 4**
+
+```elm
+List.map ( (4 |> flip (/)) >> negate) [1, 5, 12]
+```
+
+I think it looks awful.
