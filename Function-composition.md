@@ -33,6 +33,8 @@ The error only happens when the compiler encounters `negate` because `List.map (
 <function> : List Float -> List Float
 > divideContentByFour [1, 5, 8]
 [0.25,1.25,2] : List Float
+> List.map divideContentByFour [ [1], [1, 2], [1, 2, 3]]
+[[0.25],[0.25,0.5],[0.25,0.5,0.75]] : List (List Float)
 ```
 
 To see when the low precedence of `>>` can be useful, remove the parentheses from around `((flip (/) 4)`:
