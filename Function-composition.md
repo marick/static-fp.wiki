@@ -8,7 +8,7 @@
 It's interesting to look at the error messages that come from removing parentheses. Here's the message from removing the outermost one:
 
 ```elm
-> List.map ((flip (/) 4) >> negate) [1, 5, 12]
+> List.map (flip (/) 4) >> negate [1, 5, 12]
 ```
 ```
 The argument to function `negate` is causing a mismatch.
