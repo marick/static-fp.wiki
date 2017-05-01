@@ -37,7 +37,7 @@ The error only happens when the compiler encounters `negate` because `List.map (
 [[0.25],[0.25,0.5],[0.25,0.5,0.75]] : List (List Float)
 ```
 
-To see when the low precedence of `>>` can be useful, remove the parentheses from around `((flip (/) 4)`:
+To see when the low precedence of `>>` can be useful, remove the parentheses from around `((flip (/) 4)` in our original solution:
 
 ```elm
 > List.map (flip (/) 4 >> negate) [1, 5, 12]
