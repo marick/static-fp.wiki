@@ -44,9 +44,9 @@ To see when the low precedence of `>>` can be useful, remove the parentheses fro
 [-0.25,-1.25,-3] : List Float
 ```
 
-(You might be worried that you'll get the precedence wrong in a way that produces a valid pipeline, just not the one you wanted. I haven't reasoned through the problem to see if it's impossible, but it has to be pretty unlikely. Each step of the pipeline is an expression that produces a function. The value flowing through the pipeline is almost never a function. So a misparenthesization seems like it will always either produce a pipeline stage that's not a function or attempt to feed a value of type `A` into a function that expects type `B`. Both those cases must produce an error.)
+Here, the partially-applied function is correctly composed with `negate`. So the parentheses aren't actually needed.
 
-Here, the partially-applied function is correctly composed with `negate`. 
+(You might be worried that you'll get the precedence wrong in a way that produces a valid pipeline, just not the one you wanted. I haven't reasoned through the problem to see if it's impossible, but it has to be pretty unlikely. Each step of the pipeline is an expression that produces a function. The value flowing through the pipeline is almost never a function. So a misparenthesization seems like it will always either produce a pipeline stage that's not a function or attempt to feed a value of type `A` into a function that expects type `B`. Both those cases must produce an error.)
 
 **Problem 2**
 
