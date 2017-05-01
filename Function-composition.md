@@ -26,7 +26,7 @@ But it is:
 
 When parsing, `>>` has a low precedence, so that the line is interpreted as "compose the function produced by `List.map ((flip (/) 4)` with the function produced by `negate [1, 5, 12]`." 
 
-By the way, `List.map ((flip (/) 4)` is a perfectly value function, formed by partially applying `List.map`. Here's an example of its use:
+The error only happens when the compiler encounters `negate` because `List.map ((flip (/) 4)` is a perfectly valid function, formed by partially applying `List.map`. Here's an example of its use:
 
 ```elm
 > divideContentByFour = List.map (flip (/) 4)
@@ -41,6 +41,8 @@ To see when the low precedence of `>>` can be useful, remove the parentheses fro
 > List.map (flip (/) 4 >> negate) [1, 5, 12]
 [-0.25,-1.25,-3] : List Float
 ```
+
+(You might be worried that you'll get the precedence wrong in a way that produces a valid pipeline, just not the one you wanted. I haven't reasoned through the problem to see if it's impossible, but it has to be pretty unlikely. Each step of the pipeline is an expression that produces a function. The value flowing through the pipeline is almost never a function. So a misparenthesization seems like it will always either produce a pipeline stage that's not a function or attempt to feed a value of type `A` into a function that expects type `B`. Both those cases must produce an error.)
 
 Here, the partially-applied function is correctly composed with `negate`. 
 
