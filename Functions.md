@@ -3,4 +3,4 @@
 * [[Partial application]]
 * [[Flip]]
 * [[Function composition]]
-* [[Anonymous functions and let]]
+* [[Pointless functions]]
