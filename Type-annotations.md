@@ -1,4 +1,4 @@
-[Full file](https://github.com/marick/static-fp/blob/master/elm/TypeAnnotations/ErrorsFixed.elm)
+[Solutions file you can compile](https://github.com/marick/static-fp/blob/master/elm/TypeAnnotations/ErrorsFixed.elm)
 
 **Problem 1**
 
@@ -24,7 +24,7 @@ f1 x =
 
 Elm is actually cheating a bit here. `3` is typed as `number` and Elm silently coerces it to be a `Float`. As noted in the text, `number` is a special case. 
 
-**Problem 1**
+**Problem 2**
 
 ```elm
 
@@ -36,7 +36,12 @@ f2 : List a -> List a -> List a
 f2 one two =
   one ++ two
 ```
-**Problem 1**
+
+Were the type annotation correct, the function could take a `List String` and a `List Int` and add them together to produce a `List Int`. But `(++)` requires its arguments to have exactly the same `List` type. The original type annotation could be used with this function:
+
+
+
+**Problem 3**
 
 ```elm
 
@@ -46,7 +51,7 @@ f2 one two =
 f3 : List a -> List a
 f3 list = List.reverse list
 ```
-**Problem 1**
+**Problem 4**
 
 ```elm
 
@@ -61,7 +66,7 @@ f4 list = List.reverse list
 f4a: List a -> List a
 f4a = List.reverse
 ```
-**Problem 1**
+**Problem 5**
 
 ```elm
 
