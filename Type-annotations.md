@@ -78,12 +78,13 @@ f4a = List.reverse
 ```
 **Problem 5**
 
-```elm
+For whatever reason, I want to name a function just like `map`, but with the arguments flipped. But I forgot the parentheses around the type of the function parameter. 
 
+```elm
 -- f5: List a -> a -> b -> List b
 -- f5 = flip List.map    
-
 
 f5: List a -> (a -> b) -> List b
 f5 = flip List.map    
 ```
+
