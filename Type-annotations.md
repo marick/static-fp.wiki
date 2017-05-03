@@ -37,11 +37,17 @@ f2 one two =
   one ++ two
 ```
 
-Were the type annotation correct, the function could take a `List String` and a `List Int` and add them together to produce a `List Int`. But `(++)` requires its arguments to have exactly the same `List` type. The original type annotation could be used with this function:
+Were the type annotation correct, the function could take a `List String` and a `List Int` and add them together to produce a `List Int`. But `(++)` requires its arguments to have exactly the same `List` type. You can have a function that works with lists of different type, but if it concatenates them, it has to convert to a common type:
 
-
+```elm
+f2a : List a -> List String -> List String
+f2a nonstrings strings =
+  List.map toString nonstrings ++ strings
+```
 
 **Problem 3**
+
+Just an extra argument.
 
 ```elm
 
@@ -53,6 +59,8 @@ f3 list = List.reverse list
 ```
 **Problem 4**
 
+This shows what happens if you accidentally leave an parameter off a function application: `reverse` expects an argument, but I forgot to give it.
+
 ```elm
 
 -- f4: List a -> List a
@@ -60,9 +68,11 @@ f3 list = List.reverse list
 
 f4: List a -> List a
 f4 list = List.reverse list
+```
 
--- or
+In this particular case, we could just forget about the argument and use point-free style:
 
+```elm
 f4a: List a -> List a
 f4a = List.reverse
 ```
