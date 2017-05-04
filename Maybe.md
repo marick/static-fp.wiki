@@ -1,3 +1,3 @@
-* Maybe basics
+* [[Maybe basics]]
 * Pipelines
 * Lists of Maybes
