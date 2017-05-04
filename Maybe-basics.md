@@ -1,3 +1,5 @@
+[Solutions file you can compile](https://github.com/marick/static-fp/blob/master/elm/Maybe/OneSolution.elm)
+
 **Problem 1**
 
 ```elm
