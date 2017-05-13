@@ -4,3 +4,4 @@ This wiki is for discussion of exercises in [*An Outsider's Guide to Statically 
 * Chapter 3: [[Type annotations]]
 * Chapter 5: [[Maybe]]
 * Chapter 7: [[Sum types]]
+* Chapter 8: [[The Elm Architecture 1]]
