@@ -1,4 +1,4 @@
-[Solutions file you can compile](https://github.com/marick/static-fp/blob/master/elm/SumTypes/WholeStorySolution.elm)
+[Full source](https://github.com/marick/static-fp/blob/master/elm/SumTypes/WholeStorySolution.elm)
 
 **Problem 1**
 
