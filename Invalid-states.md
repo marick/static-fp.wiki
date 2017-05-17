@@ -1,3 +1,5 @@
+[Full source](https://github.com/marick/static-fp/blob/master/elm/SumTypes/NonEmptyListSolution.elm)
+
 **Problem 1**
 
 ```elm
@@ -50,4 +52,3 @@ However, there are a *lot* of functions, in many utility libraries, that work wi
 Has `NonEmptyList` earned back the effort of creating it? Sometimes, sure, but maybe not often enough.
 
 For that reason, let's consider `NonEmptyList` more of an example of making invalid states impossible than an idiom you'll use frequently. 
-
