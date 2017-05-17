@@ -1,4 +1,4 @@
-[Solutions file you can compile](https://github.com/marick/static-fp/blob/master/elm/TypeAnnotations/ErrorsFixed.elm)
+[Full source](https://github.com/marick/static-fp/blob/master/elm/TypeAnnotations/ErrorsFixed.elm)
 
 **Problem 1**
 
