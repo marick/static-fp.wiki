@@ -37,6 +37,8 @@ join2 nesting =
 
 Note: you wouldn't have to use `_`. You could use a variable like `otherwise`. That wouldn't be idiomatic, though.
 
+You can't apply this function to `Just 3` because that's of type `Maybe a`, not `Maybe (Maybe a)`.
+
 **Problem 3**
 
 ```elm
