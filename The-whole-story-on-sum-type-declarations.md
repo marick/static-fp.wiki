@@ -20,7 +20,9 @@ The essential trick here is the use of `_` to collapse all the remaining cases i
 AsMaybe (Just 3) : Silly a Float
 ```
 
-The `AsMaybe` constructor is defined as `asMaybe (Maybe b)`. The use of `Just 3.0` narrows the `Maybe` to a `Maybe Float`. Therefore that `Float` forces the `Silly a b` to narrow to `Silly a Float`. The `a` type variable isn't mentioned in the constructor, so the constructor reveals nothing new about `a`. 
+The `AsMaybe` constructor is defined as `asMaybe (Maybe b)`. Note especially that the type variable is `b`.
+
+The use of `Just 3.0` narrows the `Maybe` to a `Maybe Float`. Therefore that `Float` forces the `Silly a b` to narrow to `Silly a Float`. The `a` type variable isn't mentioned in the constructor, so the constructor reveals nothing new about `a`. 
 
 **Problem 3**
 
@@ -64,4 +66,4 @@ Notes:
 * Only constructors that explicitly mention `b` are included. 
 * Nested patterns like `AsMaybe (Just b)` prevent the awkwardness of nested `case` expressions.
 * The line that handles `AsMaybe` could actually be written as `AsMaybe maybe -> maybe`. That takes advantage of the fact that `AsMaybe Nothing` would return the same `Nothing` that the fall-through case (last line) would. I don't like that because it seems too cutesy. Understanding the case as shown above relies on knowing one fact about the context: any `b` in a constructor should be returned. The alternate case requires knowing both that and also the desired behavior in the non-`b` case. There's more coupling or [connascence](https://en.wikipedia.org/wiki/Connascence_(computer_programming)#Connascence_of_Meaning_.28CoM.29_or_Connascence_of_Convention_.28CoC.29).
-* Whenever you have a tree structure, you should expect to find a function that calls itself, either directly or indirectly. 
+* Whenever you have a tree structure, you should expect to find a function that calls itself, either directly or indirectly. I defined `bVals` behavior so that you'd only have to descend one branch. That way you'll only ever find a single value to return.
