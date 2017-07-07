@@ -33,4 +33,43 @@ setName newValue record =
   { record | name = newValue } 
 ```
 
+**Problem 3**
 
+```elm
+type alias Lens whole part =
+  { get : { whole | name : part } -> part
+  , set : part -> { whole | name : part } -> { whole | name : part }
+  }
+```
+
+**Problem 4**
+
+```elm
+type alias Lens whole part =
+  { get : whole -> part
+  , set : part -> whole -> whole
+  }
+
+lens : (whole -> part) -> (part -> whole -> whole) -> Lens whole part
+lens getter setter =
+  { get = getter, set = setter }
+```
+
+**Problem 5**
+
+```elm  
+type alias Lens whole part =
+  { get : whole -> part
+  , set : part -> whole -> whole
+  , update : (part -> part) -> whole -> whole
+  }
+
+  
+lens : (whole -> part) -> (part -> whole -> whole) -> Lens whole part
+lens getter setter =
+  let
+    updater f whole =
+      setter (f (getter whole)) whole
+  in
+    { get = getter, set = setter, update = updater }
+```  
