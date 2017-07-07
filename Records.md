@@ -22,7 +22,7 @@ Without a type annotation, Elm calculates this type for `setName`:
 
 I'd forgotten that the `{ record | ... }` notation can change not
 only a field's value but also its *type*. That is, it is allowed to take 
-a record with a `name` of type `(b)` and produce a record whose `name` type is now `(a)`.
+a record with a `name` of type `b` and produce a record whose `name` type is now `a`.
 Weird. 
 
 The following type annotation makes `setName` less weird:
