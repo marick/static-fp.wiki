@@ -11,3 +11,26 @@ takerVariant record =
 ```
 
 `makerVariant` is impossible. It creates a record with a `name` field, but `taker` requires that its parameter have exactly and only an `Int` `id`. (I suppose `makerVariant` could throw away its argument and just produce `{id = 3}`, but that seems excessively pointless.)
+
+**Problem 2**
+
+Without a type annotation, Elm calculates this type for `setName`:
+
+```elm
+      <function> : a -> { c | name : b } -> { c | name : a }
+```
+
+I'd forgotten that the `{ record | ... }` notation can change not
+only a field's value but also its *type*. That is, it is allowed to take 
+a record with a `name` of type `(b)` and produce a record whose `name` type is now `(a)`.
+Weird. 
+
+The following type annotation makes `setName` less weird:
+
+```elm
+setName : part -> { whole | name : part } -> { whole | name : part }
+setName newValue record =
+  { record | name = newValue } 
+```
+
+
