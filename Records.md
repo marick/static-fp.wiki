@@ -10,7 +10,7 @@ takerVariant record =
   record.id
 ```
 
-`makerVariant` is impossible. It creates a record with a `name` field, but `taker` requires that its parameter have exactly and only an `Int` `id`. (I suppose `makerVariant` could throw away its argument and just produce `{id = 3}`, but that seems excessively pointless.)
+`makerVariant` is impossible. It creates a record with a `name` field, but `taker` requires that its parameter have exactly and only an `Int` `id`. (I suppose `makerVariant` could throw away its argument and just produce `{id = 3}`, but that seems excessively pointless for a function that takes a name as an argument.)
 
 **Problem 2**
 
@@ -25,7 +25,7 @@ only a field's value but also its *type*. That is, it is allowed to take
 a record with a `name` of type `b` and produce a record whose `name` type is now `a`.
 Weird. 
 
-The following type annotation makes `setName` less weird:
+The following type annotation rules out that behavior by reusing the `name` field's type:
 
 ```elm
 setName : part -> { whole | name : part } -> { whole | name : part }
