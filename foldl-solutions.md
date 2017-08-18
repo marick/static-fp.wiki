@@ -46,7 +46,7 @@ Notice that I pushed elements onto the front, then reversed the final list. I ex
 
 **Problem 3**
 
-Can't just fold using `(-)` because that would subtract the accumulator from a subtrahends, rather than the reverse. So I use `flip` to subtract in the opposite direction:
+Can't just fold using `(-)` because that would subtract the accumulator from a subtrahend, rather than the reverse. So I use `flip` to subtract in the opposite direction:
 
 ```elm
 subtractAll : number -> List number -> number
