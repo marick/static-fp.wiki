@@ -42,7 +42,18 @@ map f list =
       |> reverse
 ```
 
-Notice that I pushed elements onto the front, then reversed the final list. I explain later why that's a good idea.
+Notice that I pushed elements onto the front, then reversed the final list. I explain later why that's a good idea. Here's a version that pushes them onto the end:
+
+```elm
+map2 : (a -> b) -> List a -> List b
+map2 f list =
+  let
+    step : a -> List b -> List b
+    step a acc =
+      acc ++ [(f a)]
+  in
+    List.foldl step [] list
+```
 
 **Problem 3**
 
