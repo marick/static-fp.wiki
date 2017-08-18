@@ -1,1 +1,1 @@
-* foldl
+* [[foldl]]
