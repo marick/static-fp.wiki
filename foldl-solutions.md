@@ -26,3 +26,20 @@ reverse : List a -> List a
 reverse list =
   List.foldl (::) [] list
 ```
+
+**Problem 2**
+
+```elm
+map : (a -> b) -> List a -> List b
+map f list =
+  let
+    step : a -> List b -> List b
+    step a acc =
+      (f a) :: acc
+  in
+    list
+      |> List.foldl step []
+      |> reverse
+```
+
+Notice that I pushed elements onto the front, then reversed the final list. I explain later why that's a good idea.
