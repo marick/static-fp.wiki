@@ -1,1 +1,1 @@
-* [[Recursion and folding]]
+* [[foldl solutions]]
