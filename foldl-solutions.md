@@ -1,5 +1,17 @@
 **Problem 1**
 
+```elm
+toInt : String -> Int
+toInt string =
+  let
+    step char acc =
+      10 * acc + charToDigit char
+  in
+    String.foldl step 0 string
+```
+
+**Problem 2**
+
 I did a type search. I started by comparing the types of the two functions (result type first):
 
 ```elm
@@ -27,7 +39,7 @@ reverse list =
   List.foldl (::) [] list
 ```
 
-**Problem 2**
+**Problem 3**
 
 ```elm
 map : (a -> b) -> List a -> List b
@@ -55,7 +67,7 @@ map2 f list =
     List.foldl step [] list
 ```
 
-**Problem 3**
+**Problem 4**
 
 Can't just fold using `(-)` because that would subtract the accumulator from a subtrahend, rather than the reverse. So I use `flip` to subtract in the opposite direction:
 
