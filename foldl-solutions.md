@@ -1,3 +1,6 @@
+[Full source](https://github.com/marick/static-fp/blob/master/elm/ToInt/FoldlSolution.elm)
+
+
 **Problem 1**
 
 ```elm
