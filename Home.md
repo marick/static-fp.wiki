@@ -8,3 +8,4 @@ This wiki is for discussion of exercises in [*An Outsider's Guide to Statically 
 * Chapter 9: [[Records]]
 * Chapter 13: [[Recursion and folding|foldl solutions]]
 * Chapter 17: [[A Refactoring|Tagged Shape]]
+* Chapter 18: [[Animation extras]]
