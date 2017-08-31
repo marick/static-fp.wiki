@@ -1,3 +1,6 @@
+[Full source](https://github.com/marick/static-fp/blob/master/elm/A2TidyAlternate/)
+
+
 I split the definition of `Shape` (now a sum type) into two parts:
 
 ```elm
@@ -8,7 +11,7 @@ type Shape msg =
   Shape (ShapeFunction msg)
 ```
 
-Now a `Shape` can be created with `Shape Svg.Rect`, as is done in `Droplet.elm`:
+Now a `Shape` can be created with `Shape Svg.rect`, as is done in `Droplet.elm`:
 
 ```elm
 view : AnimationModel -> Svg msg
