@@ -7,3 +7,4 @@ This wiki is for discussion of exercises in [*An Outsider's Guide to Statically 
 * Chapter 8: [[The Elm Architecture 1]]
 * Chapter 9: [[Records]]
 * Chapter 13: [[Recursion and folding|foldl solutions]]
+* Chapter 17: [[A Refactoring|Tagged Shape]]
