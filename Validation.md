@@ -1,0 +1,1 @@
+[Full source of my solution](https://github.com/marick/static-fp/blob/master/elm/IVBits/MoreValidators.elm)
