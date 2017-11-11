@@ -141,4 +141,35 @@ curry fnTakingTuple arg1 arg2 =
 
 **Problem 5**
 
+```elm
+map : (comparable -> a -> b) -> Dict comparable a -> Dict comparable b
+map f dict =
+  let
+    step (key, value) acc =
+      Dict.insert key (f key value) acc
+  in
+    dict
+      |> Dict.toList
+      |> List.foldl step Dict.empty
+```
+
+Here's something interesting: you can use `map` to change the type of the value from, say, 
+an `Int` to a `String`:
+    
+```elm
+> input = Dict.singleton 1.0 333
+Dict.fromList [(1,333)] : Dict Float number
+> Dict.map (\_ val -> toString val) input
+Dict.fromList [(1,"333")] : Dict Float String
+```
+    
+You cannot, however, change the type of the keys. (Do you see what in the
+type signature prevents that?) I don't know the reason
+for the restriction.
+
+(What prevents it: The `Dict` argument and result use different type variables
+for the original and result value (`a` and `b`). They use the same variable (`comparable`) for both key values, meaning
+the original and result `Dict`s must share the key type.)
+
+
 **Problem 6**
