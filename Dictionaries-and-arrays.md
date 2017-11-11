@@ -67,6 +67,20 @@ reverse2 =
 
 **Problem 3**
 
+Because of the requirement for sort order, the list should be reversed after being created. For fun, I'm using `foldl` to reverse it.
+
+```elm
+toList : Dict comparable val -> List (comparable, val)
+toList dict =
+  let
+    step k v acc =
+      (k, v) :: acc
+  in
+    dict
+      |> Dict.foldl step []
+      |> List.foldl (::) [] -- or `List.reverse`
+```
+
 **Problem 4**
 
 ```elm
