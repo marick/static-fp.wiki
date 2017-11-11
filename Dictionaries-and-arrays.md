@@ -171,5 +171,13 @@ for the restriction.
 for the original and result value (`a` and `b`). They use the same variable (`comparable`) for both key values, meaning
 the original and result `Dict`s must share the key type.)
 
-
 **Problem 6**
+
+```elm
+withValue : (value -> result) -> (key -> value -> result)
+withValue f key = f 
+```
+
+This is interesting, in that it's a specific example of a perhaps-more-general situation: adapt a function that takes one argument into one that takes two arguments, the first of which is ignored. 
+
+In FP jargon, this process of adapting functions to work in a more complicated context is often referred to as "lifting". 
