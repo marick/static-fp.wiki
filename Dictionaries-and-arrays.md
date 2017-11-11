@@ -69,9 +69,12 @@ reverse2 =
 
 **Problem 4**
 
+```elm
 uncurry : (a1 -> a2 -> r) -> (a1, a2) -> r
 uncurry fnTaking2Args (arg1, arg2) =
   fnTaking2Args arg1 arg2
+```
+
 ----
 
 A rewritten exercise 1 solution starts with this implementation of `step`:
@@ -88,7 +91,7 @@ Using partial application, `acc` can be dropped:
       Dict.insert k v
 ```
 
-`step` now looks a lot like the definition of `uncurry`, except at the `Dict.insert` is a constant instead of being passed in. So let's pass in Dict.insert:
+`step` now looks a lot like the definition of `uncurry`, except at the `Dict.insert` is a constant instead of being passed in. So let's pass in `Dict.insert`:
 
 ```elm
 fromList list = 
@@ -110,15 +113,16 @@ And, while we're at it, we can drop the `list` argument (partial application aga
 
 ```elm
 fromList = 
-  
+  List.foldl (uncurry Dict.insert) Dict.empty
 ```
 
-
 ---------
+
+```elm
 curry : ( (a1, a2) -> r) -> a1 -> a2 -> r
 curry fnTakingTuple arg1 arg2 =
   fnTakingTuple (arg1, arg2)
-
+```
 
 
 **Problem 5**
