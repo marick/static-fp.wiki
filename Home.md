@@ -10,3 +10,4 @@ This wiki is for discussion of exercises in [*An Outsider's Guide to Statically 
 * Chapter 17: [[A Refactoring|Tagged Shape]]
 * Chapter 18: [[Animation extras]]
 * Chapter 20: [[Text input, form state, and validation|Validation]]
+* Chapter 23: [[Dictionaries and arrays]]
