@@ -1,0 +1,126 @@
+[Full source](https://github.com/marick/static-fp/blob/master/elm/Dict/FoldlSolution.elm)
+
+**Problem 1**
+
+```elm
+fromList : List (comparable, v) -> Dict comparable v
+fromList list = 
+  let
+    step (k, v) acc =
+      Dict.insert k v acc
+  in
+    List.foldl step Dict.empty list
+```
+
+**Problem 2**
+
+Here's a wordy version:
+
+```elm
+reverse : Dict comparableKey comparableVal
+       -> Dict comparableVal comparableKey
+reverse dict = 
+  let
+    step k v acc =
+      Dict.insert v k acc
+  in
+    Dict.foldl step Dict.empty dict
+```
+
+We could make it more terse.
+
+Given that the important thing here is flipping parameters, we could use `flip Dict.insert` to rearrange the order of `k` and `v`:
+
+```elm
+reverse dict = 
+  let
+    step k v acc =
+      (flip Dict.insert) k v acc      -----------------
+  in
+    Dict.foldl step Dict.empty dict
+```
+
+Now we can drop all the `step` parameters (partial application):
+
+```elm
+reverse dict = 
+  let
+    step =
+      (flip Dict.insert)
+  in
+    Dict.foldl step Dict.empty dict
+```
+
+But it seems silly now to have a `step` at all, so let's inline it:
+
+```elm
+reverse dict = 
+  Dict.foldl (flip Dict.insert) Dict.empty dict
+```
+
+The `dict` parameter seems to add little, so we can drop it:
+
+```elm
+reverse2 = 
+  Dict.foldl (flip Dict.insert) Dict.empty
+```
+
+**Problem 3**
+
+**Problem 4**
+
+uncurry : (a1 -> a2 -> r) -> (a1, a2) -> r
+uncurry fnTaking2Args (arg1, arg2) =
+  fnTaking2Args arg1 arg2
+----
+
+A rewritten exercise 1 solution starts with this implementation of `step`:
+
+```elm
+    step (k, v) acc =
+      Dict.insert k v acc
+```
+
+Using partial application, `acc` can be dropped:
+
+```elm
+    step (k, v) =
+      Dict.insert k v
+```
+
+`step` now looks a lot like the definition of `uncurry`, except at the `Dict.insert` is a constant instead of being passed in. So let's pass in Dict.insert:
+
+```elm
+fromList list = 
+  let
+    step f (k, v) =
+      f k v
+  in
+    List.foldl (step Dict.insert) Dict.empty list
+```
+
+But now `step` is exactly `uncurry`, so we can use it instead:
+
+```elm
+fromList list = 
+  List.foldl (uncurry Dict.insert) Dict.empty list
+```
+
+And, while we're at it, we can drop the `list` argument (partial application again):
+
+```elm
+fromList = 
+  
+```
+
+
+---------
+curry : ( (a1, a2) -> r) -> a1 -> a2 -> r
+curry fnTakingTuple arg1 arg2 =
+  fnTakingTuple (arg1, arg2)
+
+
+
+**Problem 5**
+
+**Problem 6**
