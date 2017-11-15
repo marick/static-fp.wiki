@@ -30,3 +30,31 @@ Sum 1 2 : Sum number
 This will also violate the second law.
 
 **Problem 2**
+
+Here's a lens that satisfies the first law:
+
+```elm
+lens2 =
+  let
+    get (Sum first _) =
+      first
+    set newFirst _ =
+      Sum newFirst newFirst      -- oops
+  in
+    Lens.classic get set
+
+> Lens.set lens2 3 val |> Lens.get lens2
+3 : number
+```
+
+It doesn't satisfy the second law ("Setting back what you `get` results produces a value equal to the original `whole`"):
+
+```elm
+> val
+Sum 1 2 : Sum number
+> gotten = Lens.get lens2 val
+1 : number
+> Lens.set lens2 gotten val
+Sum 1 1 : Sum number
+```
+
