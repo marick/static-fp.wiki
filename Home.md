@@ -11,3 +11,4 @@ This wiki is for discussion of exercises in [*An Outsider's Guide to Statically 
 * Chapter 18: [[Animation extras]]
 * Chapter 20: [[Text input, form state, and validation|Validation]]
 * Chapter 23: [[Dictionaries and arrays]]
+* Chapter 24: [[Lenses and law-based design]]
