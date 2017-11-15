@@ -1,2 +1,2 @@
 * [[Violating lens laws]]
-* [[classic2]]
+* [The `upsert2` smart constructor](upsert2)
