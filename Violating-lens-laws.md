@@ -58,3 +58,22 @@ Sum 1 2 : Sum number
 Sum 1 1 : Sum number
 ```
 
+**Problem 3** 
+
+The previous example doesn't fail the third law ("The effect of a `set` doesn't depend on earlier `set`s"), but this one does:
+
+```elm
+lens3 =
+  let
+    get (Sum first _) =
+      first
+    set newFirst (Sum _ count) =
+      Sum newFirst (count + 1)
+  in
+    Lens.classic get set
+        
+> val |> Lens.set lens3 88888 |> Lens.set lens3 0
+Sum 0 4 : Sum number
+> val |> Lens.set lens3 0
+Sum 0 3 : Sum number
+```
