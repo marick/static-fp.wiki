@@ -60,7 +60,55 @@ Here's how `Lens.humble List.head (::)` stacks up against the different laws:
 
 **Problem 2**
 
+We need to replace `(::)` with something that only replaces the head of the list (instead of adding a new element). There are two cases: the empty list (in which case there's nothing to replace) and all other lists. That means a `case` in the code:
+
+```elm
+lens : Lens.Humble (List val) val
+lens =
+  let 
+    set small big =
+      case big of
+        [] ->
+          big
+        _ :: xs -> 
+          small :: xs
+  in
+    Lens.humble List.head set
+```
+
 **Problem 3**
+
+In a `Classic` lens, `get` always returns a value, so we can just wrap that value in `Just`. Because a lens can only focus on an existing value, there's no need to worry about the "humble" case where the lens should decline to upsert. That leaves this:
+
+```elm 
+classicToHumble : Classic big small -> Humble big small
+classicToHumble (Tagged lens) = 
+  humble (lens.get >> Just) lens.set
+```
+
+Because a `Classic` lens can't return a `Nothing`, we don't have to worry about the fourth `Humble` law. The first three laws are the same as the `Classic` laws, just with the value of `get` wrapped in a `Just`. Since that's what the `classicToHumble` code does, obedience to the `Humble` laws follows from the converted lens's obedience to the `Classic` laws. 
+
+----------
+
+`Upsert` and `Humble` lenses both return a `Nothing` under the same circumstances, and a `Just` under the same circumstances. So `get` doesn't need to be modified.
+
+The difference between `Upsert` and `Humble` lies in what they do when `get` would return a `Nothing`. The `Upsert` lens adds a new value (so `get` will now return a `Just`), whereas the `Humble` lens leaves the `whole` unchanged. That means a `case` on `get`:
+
+```elm
+upsertToHumble : Upsert big small -> Humble big small
+upsertToHumble (Tagged lens) =
+  let
+    set_ small big =
+      case lens.get big of
+        Nothing ->
+          big
+        Just _ ->
+          lens.set (Just small) big 
+  in
+    humble lens.get (H.guardedSet lens.get set_)
+```
+
+The first three laws hold because they hold for an `Upsert` lens. The fourth law holds because the `Nothing` case does what it requires.
 
 **Problem 4**
 
