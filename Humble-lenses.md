@@ -119,7 +119,7 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
 
 * a2b returns `Nothing` / b2c never used
 
-  The composed lens's `get` returns `Nothing`. That means the fourth law applies. Its `set` makes no change. That means the fourth law is obeyed.
+  The composed lens's `get` returns `Nothing`. That means the fourth law holds. Its `set` makes no change. That means the fourth law is obeyed.
 
 * a2b returns `Just` / b2c returns `Nothing`
 
@@ -188,6 +188,8 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
    Since `b2c` is law-abiding, the previous expression simplifies to `newC`. 
    That shows that `a2b` obeys the first lens law.
 
+   Q.E.D.
+
    The second lens law supposes that `a2c.get` returns a value we'll call `Just c`. So let's look at setting that value:
 
    ```elm
@@ -209,7 +211,9 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
    a2b.set b a
    ```
 
-   By the lens laws, that's the same as `a`. Q.E.D. 
+   By the lens laws, that's the same as `a`. 
+
+   Q.E.D. 
 
    The third law can be shown in a similar way. Let's start
    with this scenario:
@@ -218,7 +222,7 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
    a2c.set newerC (a2c.set newC a)
    ```
 
-   Let's expand the `a2c.set`s by substituting in the code that runs in this `Just/Just` case:
+   Let's expand the inner `a2c.set` by substitution and variable-creation:
 
    ```elm
    let
@@ -228,6 +232,7 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
      a2c.set newerC newA
    ```
 
+   And do the same for the `a2c.set` on the last line:
 
    ```elm
    let
@@ -238,6 +243,9 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
      a2b.set newerB newA
    ```
    
+   Our goal is to show that `newC` and `newB` have no effect on the final result.
+   Let's substitute it into the definition of `newerB`:
+
    ```elm
    let
      newB = b2c.set newC b
@@ -246,31 +254,73 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
    in 
      a2b.set newerB newA
    ```
-   
+
+   The `newerB` line now matches the third law, which means that `newC` can have no effect. So that line
+   can be simplified:   
+
    ```elm
    let
      newB = b2c.set newC b
      newA = a2b.set newB a
-     newerB = b2c.set newerC    b        --- 
+     newerB = b2c.set newerC               b  --- 
    in 
      a2b.set newerB newA
    ```
+    
+   Now let's substitute `newA`'s value for its use in the last line:
+
+   ```elm
+   let
+     newB = b2c.set newC b
+     newA = a2b.set newB a
+     newerB = b2c.set newerC b
+   in 
+     a2b.set newerB (a2b.set newB a)  ----
+   ```
+   
+   We have another match for the third law, which we know `a2b` obeys. So we can again simplify it:
    
    ```elm
    let
      newB = b2c.set newC b
      newA = a2b.set newB a
-     newerB = b2c.set newerC    b        --- 
+     newerB = b2c.set newerC b
    in 
-     a2b.set newerB (a2b.set newB a)
-     a2b.set newerB   a
+     a2b.set newerB               a   ----
    ```
-   
 
-    completely vanished.
-   
- 
+   Notice that the name `newA` is unused and that `newB` is only used in `newA`. So they can be removed:
+
+   ```elm
+   let
+     newerB = b2c.set newerC b
+   in 
+     a2b.set newerB a
+   ```
+  
+   Notice that `newC` is now entirely unused when evaluating the original expression:
+
+   ```elm
+   a2c.set newerC (a2c.set newC a)
+   ```
+
+   ... which is what the third law requires.
+
+   Q.E.D.
+
 **Problem 5**
+
+We can do the conversion in three steps:
+
+
+
+```elm
+upsertAndClassic : Upsert a b -> Classic b c -> Humble a c
+upsertAndClassic a2b b2c =
+  humbleAndHumble
+    (upsertToHumble a2b)
+    (classicToHumble b2c)
+```
 
 **Problem 6**
 
