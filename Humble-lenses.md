@@ -1,4 +1,3 @@
-[Full source](https://github.com/marick/static-fp/blob/master/elm/Lens/Try3/Exercises/UpsertUpdateSolution.elm)
 
 **Problem 1**
 
@@ -60,6 +59,8 @@ Here's how `Lens.humble List.head (::)` stacks up against the different laws:
 
 **Problem 2**
 
+[Full source](https://github.com/marick/static-fp/blob/master/elm/Lens/Try3/Exercises/HeadSolution.elm)
+
 We need to replace `(::)` with something that only replaces the head of the list (instead of adding a new element). There are two cases: the empty list (in which case there's nothing to replace) and all other lists. That means a `case` in the code:
 
 ```elm
@@ -77,6 +78,8 @@ lens =
 ```
 
 **Problem 3**
+
+[Full source](https://github.com/marick/static-fp/blob/master/elm/Lens/Try3/Exercises/ComposeSolution.elm)
 
 In a `Classic` lens, `get` always returns a value, so we can just wrap that value in `Just`. Because a lens can only focus on an existing value, there's no need to worry about the "humble" case where the lens should decline to upsert. That leaves this:
 
@@ -112,6 +115,161 @@ The first three laws hold because they hold for an `Upsert` lens. The fourth law
 
 **Problem 4**
 
+For each of the two lenses, there are two possibilities: `get` returns `Nothing` or `get` returns `Just`. Let's look at each of the possibilities for the composed lens:
+
+* a2b returns `Nothing` / b2c never used
+
+  The composed lens's `get` returns `Nothing`. That means the fourth law applies. Its `set` makes no change. That means the fourth law is obeyed.
+
+* a2b returns `Just` / b2c returns `Nothing`
+
+  The composed lens's get returns `Nothing`. That means (as above) that its `set` should make no change. 
+  The relevant case contains: `a2b.set (b2c.set c b) a`. Because `b2c.get b` would return `Nothing`, `b2c.set c b` will leave `b` unchanged. Therefore, `a2b.set` will be setting `b` back to its original value, which 
+  leaves the entire structure unchanged.
+
+* a2b returns `Just` / b2c returns `Just`
+
+  The composed lens's `get` returns what `b2c` returns.
+
+  `set` requires a little more explanation. Here's the relevant code:
+
+   ```elm
+   set newC a =
+      case a2b.get a of
+        Just b ->
+          a2b.set (b2c.set newC b) a
+   ```
+
+   We can throw away the `case` paraphernalia because we know we're in the case where both 
+   lens's `get`s return a `Just`. Let's write it like this:
+
+   ```elm
+   let
+     Just b = a2b.get a 
+   in
+     a2b.set (b2c.set newC b) a 
+   ```
+
+   We can do some reverse substitution, introducing a name for `b2c.set newC b`:
+
+   ```elm 
+   let
+     Just b = a2b.get a 
+     newB = b2c.set newC b
+   in
+     a2b.set newB a 
+   ```
+
+   We now have names for all the intermediate values. That given, let's consider what the first lens law requires:
+
+   ```elm
+   a2c.get (a2c.set newC a)
+   ```
+
+   We can replace `a2c.get` with its definition (for this `Just/Just` case):
+
+   ```elm
+   a2b.get (a2b.set newB a) |> b2c.get
+   ```
+
+   Because `a2b` obeys the `Humble` lens laws, we know that the left-hand side of the pipeline can 
+   be replaced like this:
+
+   ```elm
+   newB |> b2c.get
+   ```
+
+   Replacing `newB` with the expression that calculates it, we get:
+
+   ```elm
+   b2c.set newC b |> b2c.get
+   ```
+
+   Since `b2c` is law-abiding, the previous expression simplifies to `newC`. 
+   That shows that `a2b` obeys the first lens law.
+
+   The second lens law supposes that `a2c.get` returns a value we'll call `Just c`. So let's look at setting that value:
+
+   ```elm
+   a2c.set c a
+   ```
+
+   We know that activates this code:
+
+   ```elm
+   let 
+     Just b = a2b.get a 
+     newB = b2c.set newC b
+   ```
+   
+   But, in this case, `newC` is the existing value `c`. Because `b2c` obeys the lens laws, `newB` must be 
+   equal to `b`. Which means `a2b` will be used like this:
+
+   ```elm
+   a2b.set b a
+   ```
+
+   By the lens laws, that's the same as `a`. Q.E.D. 
+
+   The third law can be shown in a similar way. Let's start
+   with this scenario:
+
+   ```elm
+   a2c.set newerC (a2c.set newC a)
+   ```
+
+   Let's expand the `a2c.set`s by substituting in the code that runs in this `Just/Just` case:
+
+   ```elm
+   let
+     newB = b2c.set newC b
+     newA = a2b.set newB a
+   in 
+     a2c.set newerC newA
+   ```
+
+
+   ```elm
+   let
+     newB = b2c.set newC b
+     newA = a2b.set newB a
+     newerB = b2c.set newerC newB
+   in 
+     a2b.set newerB newA
+   ```
+   
+   ```elm
+   let
+     newB = b2c.set newC b
+     newA = a2b.set newB a
+     newerB = b2c.set newerC (b2c.set newC b) --- 
+   in 
+     a2b.set newerB newA
+   ```
+   
+   ```elm
+   let
+     newB = b2c.set newC b
+     newA = a2b.set newB a
+     newerB = b2c.set newerC    b        --- 
+   in 
+     a2b.set newerB newA
+   ```
+   
+   ```elm
+   let
+     newB = b2c.set newC b
+     newA = a2b.set newB a
+     newerB = b2c.set newerC    b        --- 
+   in 
+     a2b.set newerB (a2b.set newB a)
+     a2b.set newerB   a
+   ```
+   
+
+    completely vanished.
+   
+ 
 **Problem 5**
 
 **Problem 6**
