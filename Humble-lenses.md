@@ -312,7 +312,7 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
 
 We can do the conversion in three steps:
 
-
+/Users/bem/writing/static-fp-book/manuscript/images/humbleAndhumble.png
 
 ```elm
 upsertAndClassic : Upsert a b -> Classic b c -> Humble a c
