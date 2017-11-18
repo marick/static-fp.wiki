@@ -101,14 +101,15 @@ The difference between `Upsert` and `Humble` lies in what they do when `get` wou
 upsertToHumble : Upsert big small -> Humble big small
 upsertToHumble (Tagged lens) =
   let
-    set_ small big =
+    set small big =
       case lens.get big of
         Nothing ->
           big
         Just _ ->
           lens.set (Just small) big 
   in
-    humble lens.get (H.guardedSet lens.get set_)
+    Lens.humble lens.get set
+
 ```
 
 The first three laws hold because they hold for an `Upsert` lens. The fourth law holds because the `Nothing` case does what it requires.
