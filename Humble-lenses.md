@@ -189,7 +189,7 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
    Since `b2c` is law-abiding, the previous expression simplifies to `newC`. 
    That shows that `a2b` obeys the first lens law.
 
-   Q.E.D.
+   **Q.E.D.**
 
    The second lens law supposes that `a2c.get` returns a value we'll call `Just c`. So let's look at setting that value:
 
@@ -214,7 +214,7 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
 
    By the lens laws, that's the same as `a`. 
 
-   Q.E.D. 
+   **Q.E.D.**
 
    The third law can be shown in a similar way. Let's start
    with this scenario:
