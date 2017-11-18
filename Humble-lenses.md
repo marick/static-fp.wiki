@@ -315,6 +315,7 @@ We can do the conversion in three steps:
 
 **Add link to HumbleAndHumble.png in /images**
 
+So we get to reuse functions we already wrote:
 
 ```elm
 upsertAndClassic : Upsert a b -> Classic b c -> Humble a c
