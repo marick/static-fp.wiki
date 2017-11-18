@@ -307,7 +307,7 @@ For each of the two lenses, there are two possibilities: `get` returns `Nothing`
 
    ... which is what the third law requires.
 
-   Q.E.D.
+   **Q.E.D.**
 
 **Problem 5**
 
