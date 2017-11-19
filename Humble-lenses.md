@@ -346,7 +346,7 @@ classicAndUpsert (Tagged a2b) (Tagged b2c) =
     Lens.upsert2 (a2b.get >> b2c.get) set
 ```
 
-The body of that function is in fact the same as that of `classicAndClassic` except that the latter uses `Lens.classic` instead of `Lens.upsert2`. Recall how we worked our way to an `Upsert` lens
+The body of that function is in fact the same as that of `classicAndClassic` except that the latter uses `Lens.classic` instead of `Lens.upsert2`. Recall how we worked our way to an `Upsert` lens:
 
 1. We had `Classic` `get`, `set`, and `update` behavior. 
 2. They worked fine for a `Dict` lens. 
