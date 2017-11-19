@@ -363,4 +363,4 @@ The body of that function is in fact the same as that of `classicAndClassic` exc
 
 **Problem 7**
 
- 
+ My solution -- and extensions to it -- are described in the book.
