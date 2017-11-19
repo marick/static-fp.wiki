@@ -327,6 +327,40 @@ upsertAndClassic a2b b2c =
 
 **Problem 6**
 
+It is possible to produce an `Upsert`. The `get` for both `Upsert` and `Humble` lenses returns a `Maybe small`. There is no problem with `set` taking a `Maybe small` and either inserting a new element or deleting one. That's because the change is made at the end of the path (adding or deleting a leaf node in the structure). Or: given that you're setting a `Just small`, there's no need to "invent" any values as you would if `upsertAndClassic` returned an `Upsert` lens:
+
+```elm
+lens = upsertAndClassic (Dict.lens "key") Tuple2.second  -- suppose this returned an `Upsert` lens
+Lens.set lens (Just 5) Dict.empty                        -- What's the value of the tuple's first element
+```
+
+So here's the implementation:
+
+```elm
+classicAndUpsert : Classic a b -> Upsert b c -> Upsert a c
+classicAndUpsert (Tagged a2b) (Tagged b2c) =
+  let
+    set small big =
+      a2b.set (a2b.get big |> b2c.set small) big
+  in
+    Lens.upsert2 (a2b.get >> b2c.get) set
+```
+
+The body of that function is in fact the same as that of `classicAndClassic` except that the latter uses `Lens.classic` instead of `Lens.upsert2`. Recall how we worked our way to an `Upsert` lens
+
+1. We had `Classic` `get`, `set`, and `update` behavior. 
+2. They worked fine for a `Dict` lens. 
+3. The didn't work when a `Dict` lens was composed with an `Upsert` lens. The types aren't compatible, 
+   and there's no way to `set` work sensibly. 
+4. So we needed a new `Humble` lens type that doesn't upsert or delete.
+5. That meant we had to distinguish between `Classic` and `Upsert` lenses: without different types, 
+   how would we signify that sometimes composing two lenses produces a `Humble` lens.
+6. But `get`, `set`, and `update` are implemented by the same code in `Upsert` as in `Classic`. It's
+   *only* the types that have to change. (In a way I think of this as like tagged types: division 
+   works the same for `Hours` as for `Liters`, but the types are used both to constrain the values to 
+   divide and also to produce result types that make sense for potential further computations.)
+7. We've now seen that the `compose` function can also have the same implementation for the two types. 
+
 **Problem 7**
 
  
