@@ -25,3 +25,5 @@ F# vs. something like Haskell and PureScript:
    * Is there tradition/support for developing coherent laws involving multiple
      functions as a way of modeling a tractable piece of a domain?
 * ... and what else would someone knowing only Elm and F# be missing?
+
+What else should I consider as I decide?
