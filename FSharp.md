@@ -1,4 +1,4 @@
-[*An Outsider's Guide to Statically Typed Functional Programming*](https://leanpub.com/outsidefp) begins by teaching Elm and its idioms. But Elm is an intentionally limited language. A question I should answer soon is: what language should be used in the rest of the book.
+[*An Outsider's Guide to Statically Typed Functional Programming*](https://leanpub.com/outsidefp) begins by teaching Elm and its idioms. But Elm is an intentionally limited language. A question I should answer soon is: what language should be used in the rest of the book?
 
 How about F#?
 
