@@ -27,3 +27,13 @@ F# vs. something like Haskell and PureScript:
 * ... and what else would someone knowing only Elm and F# be missing?
 
 What else should I consider as I decide?
+
+----
+
+S.W. Nov 24
+
+Lots of good questions! IMHO for teaching FP to beginners, what's important is "functions as things", composition everywhere, and algebraic data types. Everything else is secondary. No need for type classes, etc. Both Elm and F# are perfectly good choices for that.
+
+The problem with too much focus on purity and IO is that you have to know about monads before you can do "hello world" (which shows up in [Ch 9 in "Learn You a Haskell"](http://learnyouahaskell.com/input-and-output#hello-world)!). Fine for extending your toolkit but I think a limited language is better for learning. 
+
+----
