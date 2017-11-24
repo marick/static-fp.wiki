@@ -1,3 +1,8 @@
+[*An Outsider's Guide to Statically Typed Functional Programming*](https://leanpub.com/outsidefp) begins by teaching Elm and its idioms. But Elm is an intentionally limited language. A question I should answer soon is: what language should be used in the rest of the book.
+
+How about F#?
+
+----------------
 Leaving aside the object/procedural parts of F# -- treating it as a pure functional language -- it adds the following to Elm:
 
 * Active patterns
