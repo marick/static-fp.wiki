@@ -37,3 +37,35 @@ Lots of good questions! IMHO for teaching FP to beginners, what's important is "
 The problem with too much focus on purity and IO is that you have to know about monads before you can do "hello world" (which shows up in [Ch 9 in "Learn You a Haskell"](http://learnyouahaskell.com/input-and-output#hello-world)!). Fine for extending your toolkit but I think a limited language is better for learning. 
 
 ----
+
+Mark Seemann, November 25
+
+First of all, I agree with what Scott wrote.
+
+F# would be a nice next language after Elm. I'm not too familiar with Elm, but what I've seen looks as though the learning curve from Elm to F# would be appropriate.
+
+Neither Haskell nor PureScript would be a good next language, I believe, because the learning curve would be too steep. The syntax is also different enough that it could confuse readers. I write this although I _really_ like Haskell, and what I've seen of PureScript has been very to my taste as well.
+
+If I may offer a bit of concern about the choice of F#, I wonder how readers not on-board with Microsoft would react to it. These days, it's a multi-platform language at least in theory, but I don't know how well it works in practice. I've been working professionally on the Microsoft platform for some 20 years, so I don't know how F# works on Mac or Linux, but even on Windows, the F# development experience is a bit rough around the edges compared to what C# developers are used to.
+
+Still, I can't recommend any better language. It's not that the development experience with Haskell is particularly smooth, and what I've tried with Clojure and Erlang, those aren't even contenders when it comes to tooling...
+
+Specifically about F#, I think the most important bullet points would be _active patterns_, _type providers_, and _computation expressions_.
+
+_Units of measure_ is a language feature that's often put on display, but I've never used it. Whenever I ask other F# developers, they haven't, either.
+
+What do you mean by _Macros/metaprogramming?_ I'm not aware that one can write macros in F#. Metaprogramming is possible via .NET Reflection, but I've found less use for it in F# than in C#, since F# is a more expressive language it itself. What I have in mind is that most Reflection I've seen in .NET revolves around DI Containers and Mocks and Stubs, and I'd assert that a well-designed Functional code base has need of none of those.
+
+Type providers are nice for generating types from XML or JSON examples. Apart from that, I don't use them much. For database development, for example, they need a connection to a live database in order to work, which makes it difficult to do iterative, outside-in development. For XML and JSON, though, type providers are awesome!
+
+Ultimately, I think, you'll have to talk about monads. You can't understand computation expressions without understanding monads, and I don't think you can properly separate concerns in functional programming if you can't stack monads (one for async workflows (Async), and one for error handling (Either or Maybe) - that's the most common monad stack in F#).
+
+Stacking monads is a bit easier in Haskell because of typeclasses and monad transformers, but you can get by just fine in F# without typeclasses. Functor and monad are mathematical abstractions from category theory, and they exists regardless of language support. In F#, both `Option`, `List`, `Async`, and so on are functors and monads. There's no explicit way to declare them as such in the language, but they all have the appropriate affordances, and they obey the functor and monad laws, so are therefore monads.
+
+Still, F# computation expressions aren't 'a variant of monads'. Computation expressions afford syntactic sugar for monads, just like Haskell _do_ notation does. Yet again, because of the lack of type classes in F#, you don't get _do_ notation for free in F#; you have to explicitly write a computation expression builder in order to get that. For anyone who understands what a monad is, however, doing so is trivial.
+
+Ultimately, I believe that understanding how to separate pure and impure code is what'll make or break the long-term sustainability of a functional code base, but I agree with Scott that it does require that one first understands monads. It took me years until I finally got my head around the `IO` monad...
+
+All the above has been a bit of a brain dump, so I don't know if it's helpful. You probably know a lot of it already. In any case, if I can be of further assistance in this regards, please reach out.
+
+---
