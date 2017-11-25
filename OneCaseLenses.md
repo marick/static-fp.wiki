@@ -51,3 +51,23 @@ oneCaseAndOneCase (Tagged a2b) (Tagged b2c) =
   in
     Lens.oneCase get set
 ```
+
+
+**Problem 3**
+
+```elm
+oneCaseToHumble : Lens.OneCase big small -> Lens.Humble big small
+oneCaseToHumble (Tagged lens) =
+  let
+    set small big =
+      case lens.get big of
+        Nothing ->
+          big
+        Just _ ->
+          lens.set small
+  in
+    Lens.humble lens.get set
+```
+
+**Problem 4**
+
