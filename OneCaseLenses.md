@@ -71,3 +71,10 @@ oneCaseToHumble (Tagged lens) =
 
 **Problem 4**
 
+```elm
+oneCaseAndClassic : Lens.OneCase a b -> Lens.Classic b c -> Lens.Humble a c
+oneCaseAndClassic a2b b2c =
+  Compose.humbleAndHumble
+    (oneCaseToHumble a2b)
+    (Compose.classicToHumble b2c)
+```
