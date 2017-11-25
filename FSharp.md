@@ -69,3 +69,17 @@ Ultimately, I believe that understanding how to separate pure and impure code is
 All the above has been a bit of a brain dump, so I don't know if it's helpful. You probably know a lot of it already. In any case, if I can be of further assistance in this regards, please reach out.
 
 ---
+
+@yawaramin, 2017-11-25
+
+I think the key point here, one that you brought up first, is that Elm is an intentionally simplified language targeted almost as a DSL for writing webapps. The next step after that is when you try to scale up and modularise your app, you need something that abstracts the same operations over different types. There are three main approaches to this: object-oriented with inheritance polymorphism, typeclasses, and modules. I think you realise the problems with the first approach, so I won't discuss it here. The remaining two approaches are the really interesting ones because of their power and flexibility.
+
+In this discussion I'm assuming you're only interested in compile-to-JavaScript languages.
+
+If you subscribe to the typeclasses approach (compiler should infer the return type of the operation from its context), then the best choice is PureScript. F# doesn't support typeclasses (although it may in future); the fsharp-typeclasses aprpoach I demonstrated is a manual way of doing typeclasses that loses the benefit of the compiler helping you. Plus, as you know, PureScript has higher-kinded types and can express useful things like Functor.
+
+If you subscribe to the modules approach (statically create and use modules to tell the compiler the return types of operations), the best choice is BuckleScript (if you want to stay with traditional ML syntax) or ReasonML (if you want to show a more JavaScript-like syntax and JSX integration).
+
+Personally I like the latter because it's more explicit and I feel more powerful. Plus I really like how fast the BuckleScript compiler is and how nice the editor support is. But, I believe either choice would be great.
+
+---
