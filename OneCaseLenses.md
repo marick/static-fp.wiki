@@ -30,4 +30,24 @@ The second case is that `Lens.set onlyDawn "not-dawn"` produces `"dawn"`. `get` 
 
 **Problem 2**
 
-[Full source](https://github.com/marick/static-fp/blob/master/elm/Lens/Try3/Exercises/HeadSolution.elm)
+[Full source](https://github.com/marick/static-fp/blob/master/elm/Lens/Try3/Exercises/BoxSolution.elm)
+
+You can use `b2c.set` lens to create an entirely new `b`, and then apply `a2b.set` to create an entirely new `a`. 
+
+The tricky part is `get`. You need to handle two `a2b.get` cases:
+1. `a` is the wrong wrapper, in which case the whole `get` must return `Nothing`.
+2. `a` is the right wrapper, in which case `Just b` must be converted to either `Nothing` or `Just c`, depending
+on the value of `b`. When you have a `Maybe x` being converted to a `Maybe y`, `Maybe.andThen` will probably be useful.
+
+```elm
+oneCaseAndOneCase : Lens.OneCase a b -> Lens.OneCase b c -> Lens.OneCase a c
+oneCaseAndOneCase (Tagged a2b) (Tagged b2c) =
+  let
+    get =
+      a2b.get >> Maybe.andThen b2c.get
+
+    set = 
+      b2c.set >> a2b.set
+  in
+    Lens.oneCase get set
+```
