@@ -27,8 +27,15 @@ I don't see any way this can be made to work. There are two cases for `Lens.set 
 
 The second case is that `Lens.set onlyDawn "not-dawn"` produces `"dawn"`. `get` would now produce a non-`Nothing` value (specifically, `Just "dawn"`). But the law demands that you get back what you set. `"dawn"` isn't it.
 
-
 **Problem 2**
+
+```elm
+valid : Lens.OneCase String Int
+valid =
+  Lens.oneCase (String.toInt >> Result.toMaybe) toString
+```
+
+**Problem 3**
 
 [Full source](https://github.com/marick/static-fp/blob/master/elm/Lens/Try3/Exercises/BoxSolution.elm)
 
@@ -53,7 +60,7 @@ oneCaseAndOneCase (Tagged a2b) (Tagged b2c) =
 ```
 
 
-**Problem 3**
+**Problem 4**
 
 ```elm
 oneCaseToHumble : Lens.OneCase big small -> Lens.Humble big small
@@ -69,7 +76,7 @@ oneCaseToHumble (Tagged lens) =
     Lens.humble lens.get set
 ```
 
-**Problem 4**
+**Problem 5**
 
 ```elm
 oneCaseAndClassic : Lens.OneCase a b -> Lens.Classic b c -> Lens.Humble a c
