@@ -1,1 +1,1 @@
-Since I say what I think in the text, this is for readers to say what they thing.
+Since I say what I think in the text, this is for readers to say what they think.
