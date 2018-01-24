@@ -13,3 +13,4 @@ This wiki is for discussion of exercises in [*An Outsider's Guide to Statically 
 * Chapter 23: [[Dictionaries and arrays]]
 * Chapter 24: [[Lenses and law-based design]]
 * Chapter 26: [[Error-handling, pipelines, and JSON]]
+* Chapter 27: [[JSON decoders, functors, and type constructors]]
